@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #f8f4ee,
+        #f1e5d0
+    );
+}
+
+.background{
+    position:fixed;
+    inset:0;
+
+    background:radial-gradient(
+        circle at top,
+        rgba(255,255,255,.6),
+        transparent 60%
+    );
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    border-radius:30px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.12);
+
+    animation:fadeUp .8s ease;
+}
+
+.small-title{
+    letter-spacing:5px;
+    color:#999;
+    font-size:13px;
+}
+
+.couple-name{
+    margin:20px 0;
+
+    font-size:65px;
+
+    color:#c9a86a;
+
+    font-family:'Cormorant Garamond',serif;
+}
+
+.couple-name span{
+    display:block;
+}
+
+.date{
+    color:#555;
+    margin-bottom:25px;
+}
+
+.guest-box{
+    background:#faf7f1;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    margin-bottom:30px;
+}
+
+.guest-box h3{
+    margin-top:10px;
+    color:#2d2d2d;
+}
+
+.btn{
+    border:none;
+
+    padding:15px 40px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        #d4af37,
+        #b8860b
+    );
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.hidden{
+    display:none;
+}
+
+.progress-container{
+    width:100%;
+    height:20px;
+
+    margin:30px 0;
+
+    background:#ececec;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #d4af37,
+        #f7d774
+    );
+}
+
+#percent{
+    color:#555;
+    font-weight:bold;
+}
+
+.prank-card h1{
+    color:#ff5722;
+    font-size:60px;
+}
+
+.prank-card h2{
+    margin:15px 0;
+    color:#333;
+}
+
+.prank-card p{
+    margin:10px 0;
+    color:#666;
+}
+
+.emoji{
+    font-size:100px;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <!-- COVER -->
+    <section class="card" id="cover">
+
+        <p class="small-title">
+            THE WEDDING OF
+        </p>
+
+        <h1 class="couple-name">
+            Ahmad
+            <span>&</span>
+            Siti
+        </h1>
+
+        <p class="date">
+            Sabtu, 20 Juni 2026
+        </p>
+
+        <div class="guest-box">
+            <p>Kepada Yth.</p>
+            <h3 id="guestName">Sahabat Kami</h3>
+        </div>
+
+        <button class="btn" onclick="openInvitation()">
+            Buka Undangan
+        </button>
+
+    </section>
+
+    <!-- LOADING -->
+    <section class="card hidden" id="loadingPage">
+
+        <h2>Menyiapkan Undangan...</h2>
+
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <h3 id="percent">0%</h3>
+
+    </section>
+
+    <!-- PRANK -->
+    <section class="card hidden prank-card" id="prankPage">
+
+        <div class="emoji">😂</div>
+
+        <h1>SELAMAT!</h1>
+
+        <h2>ANDA KENA PRANK</h2>
+
+        <p>Kirain Undangan Nikah Beneran?</p>
+
+        <p>Maaf ya, ini cuma bercanda 😆</p>
+
+    </section>
+
+</div>
+
+<script>
+
+// Nama dari URL
+const params = new URLSearchParams(window.location.search);
+
+const nama =
+params.get("nama") ||
+"Sahabat Kami";
+
+document.getElementById("guestName").textContent = nama;
+
+// Tombol buka undangan
+function openInvitation(){
+
+    document
+    .getElementById("cover")
+    .classList.add("hidden");
+
+    document
+    .getElementById("loadingPage")
+    .classList.remove("hidden");
+
+    let value = 0;
+
+    const bar =
+    document.getElementById("progress");
+
+    const percent =
+    document.getElementById("percent");
+
+    const interval =
+    setInterval(() => {
+
+        value++;
+
+        bar.style.width =
+        value + "%";
+
+        percent.textContent =
+        value + "%";
+
+        if(value >= 100){
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+
+                document
+                .getElementById("loadingPage")
+                .classList.add("hidden");
+
+                document
+                .getElementById("prankPage")
+                .classList.remove("hidden");
+
+            },1000);
+
+        }
+
+    },35);
+
+}
+
+</script>
+
+</body>
+</html>
